@@ -1,0 +1,48 @@
+﻿@page
+@model TP5KidsStore.Pages.ProdutosModel
+@{
+    ViewData["Title"] = "Produtos";
+}
+
+<h2>Lista de Produtos</h2>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Código</th>
+            <th>Nome</th>
+            <th>Categoria</th>
+            <th>Descrição</th>
+            <th>Preço</th>
+            <th>Quantidade no Carrinho</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var produto in Model.Produtos)
+        {
+            <tr>
+                <td>@produto.Codigo</td>
+                <td>@produto.Nome</td>
+                <td>@produto.Categoria.Nome</td>
+                <td>@produto.Descricao</td>
+                <td>@produto.Preco.ToString("C")</td>
+                <td>
+                    @(Model.QuantidadesNoCarrinho.ContainsKey(produto.ProdutoId)
+                                    ? Model.QuantidadesNoCarrinho[produto.ProdutoId]
+                                    : 0)
+            </td>
+            <td>
+                <form method="post" asp-page-handler="Adicionar" asp-route-id="@produto.ProdutoId">
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        Adicionar ao Carrinho
+                    </button>
+                </form>
+            </td>
+        </tr>
+                }
+    </tbody>
+</table>
+
+<a class="btn btn-success" asp-page="/Carrinho/Carrinho">Ver Carrinho</a>
+

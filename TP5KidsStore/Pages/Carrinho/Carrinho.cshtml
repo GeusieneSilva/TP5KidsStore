@@ -1,0 +1,51 @@
+﻿@page
+@model TP5KidsStore.Pages.Carrinho.CarrinhoModel
+@{
+    ViewData["Title"] = "Carrinho de Compras";
+}
+
+<h2>Carrinho de Compras</h2>
+
+@if (!Model.Itens.Any())
+{
+    <p>Seu carrinho está vazio.</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Código</th>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Preço Unitário</th>
+                <th>Subtotal</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Itens)
+            {
+                <tr>
+                    <td>@item.Produto.Codigo</td>
+                    <td>@item.Produto.Nome</td>
+                    <td>@item.Quantidade</td>
+                    <td>@item.Produto.Preco.ToString("C")</td>
+                    <td>@item.Total.ToString("C")</td>
+                    <td>
+                        <form method="post" asp-page-handler="Adicionar" asp-route-id="@item.ProdutoId" class="d-inline">
+                            <button type="submit" class="btn btn-success btn-sm">Adicionar Item</button>
+                        </form>
+                        <form method="post" asp-page-handler="Remover" asp-route-id="@item.ProdutoId" class="d-inline">
+                            <button type="submit" class="btn btn-danger btn-sm">Remover do carrinho</button>
+                        </form>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h3>Total: @Model.Total.ToString("C")</h3>
+
+    <a class="btn btn-primary" asp-page="/Pedidos/FinalizarCompra">Finalizar Compra</a>
+}

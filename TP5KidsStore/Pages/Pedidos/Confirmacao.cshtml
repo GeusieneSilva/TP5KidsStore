@@ -1,0 +1,58 @@
+﻿@page "{numeroPedido}"
+@model TP5KidsStore.Pages.Pedidos.ConfirmacaoModel
+@{
+    ViewData["Title"] = "Pedido Confirmado";
+}
+
+<h2>Obrigado pela sua compra!</h2>
+
+@if (Model.PedidoModel != null)
+{
+    <p>Seu pedido foi <strong>confirmado</strong> com sucesso.</p>
+    <p><strong>Número do Pedido:</strong> @Model.PedidoModel.NumeroPedido</p>
+    <p><strong>Data da Compra:</strong> @Model.PedidoModel.DataPedido.ToString("dd/MM/yyyy")</p>
+    <p><strong>Status:</strong> @Model.PedidoModel.Status</p>
+    <p><strong>Data Estimada de Entrega:</strong> @Model.PedidoModel.EstimarEntrega().ToString("dd/MM/yyyy")</p>
+
+    <h3>Endereço de Entrega</h3>
+    <p>
+        @Model.PedidoModel.Endereco.Rua, @Model.PedidoModel.Endereco.Numero<br />
+        @Model.PedidoModel.Endereco.Complemento<br />
+        @Model.PedidoModel.Endereco.Cidade - @Model.PedidoModel.Endereco.Estado<br />
+        CEP: @Model.PedidoModel.Endereco.CEP
+    </p>
+
+    <h3>Itens do Pedido</h3>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.PedidoModel.Itens)
+            {
+                <tr>
+                    <td>@item.Produto.Nome</td>
+                    <td>@item.Quantidade</td>
+                    <td>@item.Subtotal.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <h3>Total do Pedido: @Model.PedidoModel.Total.ToString("C")</h3>
+
+    <p>Você pode acompanhar o status do seu pedido usando o número acima.</p>
+
+    <!-- Botão Sair -->
+    <p class="mt-3">
+        <a class="btn btn-secondary" asp-page="/Index">Sair</a>
+    </p>
+}
+else
+{
+    <p>Pedido não encontrado. Verifique o número do pedido ou entre em contato com o suporte.</p>
+}

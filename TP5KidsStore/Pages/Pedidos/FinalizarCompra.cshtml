@@ -1,0 +1,83 @@
+﻿@page
+@model TP5KidsStore.Pages.Pedidos.FinalizarCompraModel
+@{
+    ViewData["Title"] = "Finalizar Compra";
+}
+
+<h2>Finalizar Compra</h2>
+
+@if (Model.Itens.Count == 0)
+{
+    <p>Seu carrinho está vazio. Adicione produtos antes de finalizar a compra.</p>
+}
+else
+{
+    <h3>Resumo do Carrinho</h3>
+    <table>
+        <thead>
+            <tr>
+                <th>Produto</th>
+                <th>Quantidade</th>
+                <th>Subtotal</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.Itens)
+            {
+                <tr>
+                    <td>@item.Produto.Nome</td>
+                    <td>@item.Quantidade</td>
+                    <td>@item.Total.ToString("C")</td>
+                </tr>
+            }
+            <tr>
+                <td colspan="2">Total:</td>
+                <td>@Model.Total.ToString("C")</td>
+            </tr>
+            
+        </tbody>
+    </table>
+
+    <h3>Total: @Model.Total.ToString("C")</h3>
+
+    <h3>Informe Endereço de Entrega</h3>
+    <p>Por favor, preencha ou confirme o endereço onde deseja receber seus produtos:</p>
+
+    <form method="post">
+        <div>
+            <label>Rua:</label>
+            <input asp-for="Endereco.Rua" placeholder="Ex.: Rua das Flores" required />
+        </div>
+        <div>
+            <label>Número:</label>
+            <input asp-for="Endereco.Numero" placeholder="Ex.: 123" required />
+        </div>
+        <div>
+            <label>Cidade:</label>
+            <input asp-for="Endereco.Cidade" placeholder="Ex.: São Paulo" required />
+        </div>
+        <div>
+            <label>Estado:</label>
+            <input asp-for="Endereco.Estado" placeholder="Ex.: SP" required />
+        </div>
+        <div>
+            <label>CEP:</label>
+            <input asp-for="Endereco.CEP" placeholder="Ex.: 01234-567" required />
+        </div>
+        <div>
+            <label>Complemento:</label>
+            <input asp-for="Endereco.Complemento" placeholder="Opcional" />
+        </div>
+             
+
+        <h3>Escolha a Forma de Pagamento</h3>
+        <div class="form-group">
+            <label for="FormaPagamento">Forma de Pagamento</label>
+            <select asp-for="FormaPagamento" class="form-control" required>
+                <option value="Pix">Pix</option>
+                <option value="CartaoCredito">Cartão de Crédito</option>
+            </select>
+        </div>
+        <button type="submit">Finalizar Pedido</button>
+    </form>
+}

@@ -1,0 +1,27 @@
+﻿@page
+@model TP5KidsStore.Pages.Usuarios.LoginModel
+<h2>Login</h2>
+
+@if (TempData["MensagemSucesso"] != null)
+{
+    <div class="alert alert-success">@TempData["MensagemSucesso"]</div>
+}
+
+@if (!string.IsNullOrEmpty(Model.Mensagem))
+{
+    <div class="alert alert-danger">@Model.Mensagem</div>
+}
+
+<form method="post">
+    <div class="mb-3">
+        <label>Email:</label>
+        <input class="form-control" asp-for="Email" />
+    </div>
+    <div class="mb-3">
+        <label>Senha:</label>
+        <input type="password" class="form-control" asp-for="Senha" />
+    </div>
+    <button type="submit" class="btn btn-primary">Entrar</button>
+</form>
+
+<p>Não possui cadastro? <a asp-page="/Usuarios/Cadastrar">Registre-se aqui</a>.</p>
